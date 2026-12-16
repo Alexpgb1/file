@@ -1,0 +1,196 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tether · Private room</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f6;color:#242326;font:16px/1.45 system-ui,sans-serif}main,header{width:min(1080px,93%);margin:auto}header,.row,button,.brand,.status{display:flex;align-items:center;gap:10px}header{height:88px;justify-content:space-between}.brand{font-size:26px;font-weight:770;letter-spacing:-1.3px}.brand svg{width:38px;height:38px;color:#ed562e;stroke-width:2.6}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}button{font:600 15px system-ui;color:inherit;cursor:pointer;background:white;border:1px solid #dededd;padding:12px 19px;border-radius:13px;justify-content:center;transition:.15s}button:hover{filter:brightness(.95);transform:translateY(-1px)}button:disabled{opacity:.55;cursor:default}.primary{background:#242326;color:white;border-color:transparent}.hot{background:#e9471d;color:white;border-color:transparent}.plain{background:transparent;border:none;padding:9px}.hero{background:linear-gradient(110deg,#ffefe3,#ffdfcf);border-radius:26px;overflow:hidden;padding:32px 38px;position:relative;isolation:isolate}.land{position:absolute;width:60%;height:100%;right:0;bottom:0;z-index:-1;stroke:none}.status{font-size:14px;font-weight:600;gap:7px}.status:before{content:'';background:#de6132;border-radius:50%;width:9px;height:9px}.live:before{background:#179568}h1,h2,p{margin:0}h1{font-size:clamp(30px,4vw,44px);letter-spacing:-.05em;line-height:1.2;margin:10px 0 23px}h2{font-size:23px;letter-spacing:-.8px}p,small,footer{color:#68676c}small{font-size:14px;font-weight:400}.row{flex-wrap:wrap}nav{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:22px 0}nav button{display:block;text-align:left;border-radius:18px;padding:18px;font-size:17px;letter-spacing:-.35px}nav svg{display:block;width:25px;height:25px;margin-bottom:12px}nav small{display:block;letter-spacing:0;margin-top:5px;font-size:13px}nav .active{border-color:#f4673f;box-shadow:inset 0 0 0 1px #f4673f;background:#fff2eb}nav .active svg{color:#e4461a}
+section,dialog{background:white;border:1px solid #e3e3e1;border-radius:22px;padding:26px}dialog{margin:auto;width:min(470px,94%);color:inherit}dialog::backdrop{background:#201c1b66;backdrop-filter:blur(4px)}dialog p,section p,details{margin:13px 0}textarea{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;height:100px;resize:vertical;margin:10px 0}summary{cursor:pointer;font-weight:600}.between{justify-content:space-between}.people{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:21px 0}.person{background:#f8f8f8;border-radius:16px;padding:22px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:16px}.avatar{display:grid;place-items:center;background:#ffddcb;color:#b83816;width:56px;height:56px;border-radius:50%;font-weight:700;font-size:21px}.peer{background:#e7e5fb;color:#6757ab}.person small{display:block}.wave{display:flex;align-items:center;gap:3px;height:36px;grid-column:span 2;overflow:hidden}.wave i{background:#d7d6d9;border-radius:4px;flex:1;min-width:2px}.center{justify-content:center}footer{display:flex;justify-content:center;align-items:center;gap:7px;font-size:14px;padding:24px}footer svg{width:17px}canvas,video{width:100%;border-radius:12px;border:1px solid #ddd;margin-top:15px}canvas{touch-action:none;cursor:crosshair;background:radial-gradient(#ddd 1px,transparent 1px) 0 0/20px 20px}video{background:#19191c;max-height:60vh}#hold{touch-action:none;user-select:none;min-height:84px;width:100%;font-size:19px}#notice,#err{color:#b33915;overflow-wrap:anywhere}#notice:empty{display:none}#notice{margin:12px}progress{width:100%;accent-color:coral}#transfer{overflow-wrap:anywhere}input{max-width:100%}[hidden]{display:none!important}
+@media(max-width:850px){nav{grid-template-columns:repeat(6,1fr);gap:8px}nav button{grid-column:span 2;padding:13px}nav button:nth-child(n+4){grid-column:span 3}.land{width:53%}.hero{padding:24px}.person{padding:14px}}
+@media(max-width:600px){header{height:68px}.hero{padding:20px 18px 95px}.land{height:105px;width:90%}nav{margin:13px 0}nav button{padding:10px 7px;font-size:14px}nav small{font-size:12px}nav svg{margin-bottom:6px;width:21px}section{padding:16px}.people{gap:8px}.person{display:block;padding:12px}.avatar{width:40px;height:40px;margin-bottom:8px}button{padding:11px 14px}h1{margin-bottom:15px}.wave{height:30px}.plain{padding:5px}h2{font-size:20px}}
+</style>
+<header><div class="brand"><svg viewBox="0 0 24 24"><path d="M10 6 8 6a5 5 0 0 0 0 10h6a5 5 0 0 0 5-5" transform="rotate(-40 12 12) translate(-2 -2)"/><path d="M14 18h2a5 5 0 0 0 0-10h-6a5 5 0 0 0-5 5" transform="rotate(-40 12 12) translate(2 2)"/></svg>Tether</div><button class="plain" id="help" data-i="help">How to connect</button></header>
+<main><div class="hero">
+<svg class="land" viewBox="0 0 640 230" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fffadf"/><stop offset="1" stop-color="#ffd395"/></linearGradient><path id="pine" d="M0 0 -7 0 -4 -6 -6 -6 -3 -12 -5 -12 0 -24 5 -12 3 -12 6 -6 4 -6 7 0Z"/><g id="tower" stroke="#432e39" stroke-width="3"><path d="M-12 72 0 0 12 72 M-7 43 9 59 M7 43 -9 59M-4 28 7 43M4 28 -7 43"/><circle r="7" fill="#ff6539" stroke="#fff4dd"/><circle r="15" stroke="#e35a37" opacity=".55" stroke-width="1.5"/></g></defs>
+<circle cx="406" cy="133" r="95" fill="url(#sun)"/>
+<path fill="#ffc49e" d="M40 230 193 141 234 154 342 99 434 149 575 73 640 100V230"/>
+<path fill="#ff9975" d="M0 230 138 172 214 159 280 173 350 138 449 167 640 100V230"/>
+<path fill="#ef7055" d="M65 230Q178 182 269 190T451 162L640 137V230"/>
+<path fill="#b84a42" d="M14 230Q111 204 155 160T294 186L422 230M318 230Q466 179 515 139T640 125V230"/>
+<path stroke="#b6553d" stroke-dasharray="4 7" d="M195 81Q347 -22 535 63"/>
+<use href="#tower" x="195" y="81"/><use href="#tower" x="535" y="63"/>
+<path fill="#663541" d="M88 230Q174 176 224 194L328 230M375 230Q469 192 511 193T640 146V230"/>
+<g id="trees" fill="#663541"></g><path fill="#372b39" d="M470 230Q548 221 640 180V230"/>
+</svg>
+<div class="status" id="state">Waiting for a peer</div><h1 id="title">Your private room</h1>
+<div class="row"><button id="create" class="primary" data-i="plus">Create invite</button><button id="join" data-i="link">Join room</button><button id="leave" hidden>Disconnect</button></div></div>
+<nav></nav><div role="status" id="notice"></div>
+<section><div class="row between"><h2>Voice call</h2><small id="callState">Mic off</small></div><div class="people">
+<div class="person"><div class="avatar">Y</div><div><b>You</b><small id="me">Muted</small></div><div class="wave"></div></div>
+<div class="person"><div class="avatar peer" data-i="person"></div><div><b>Peer</b><small id="them">Not connected</small></div><div class="wave"></div></div></div>
+<div class="row center"><button id="mic" class="hot" data-i="mic">Start voice call</button><button id="end" hidden>Stop mic</button></div></section>
+<section hidden><h2>File transfer</h2><p>Send one file at a time. For 10 GB or larger, receive in desktop Chrome or Edge and save directly to a drive with enough free space. Keep both tabs open and awake.</p><input type="file" id="file" hidden><div class="row"><button class="primary" id="pick" data-i="file">Choose file</button><button id="accept" hidden>Accept & save</button><button id="cancel" hidden>Cancel</button></div><p id="transfer"></p><progress hidden id="bar"></progress><a id="download" hidden>Download received file</a></section>
+<section hidden><div class="row between"><h2>Shared canvas</h2><div class="row"><input aria-label="Ink color" type="color" value="#ea5029" id="ink"><input type="range" min="2" max="25" value="6" aria-label="Brush size" id="size"><button id="clear">Clear both</button></div></div><canvas width="1400" height="700"></canvas></section>
+<section hidden><h2>Screen sharing</h2><p id="screenInfo">Choose a tab, window or screen. Video only.</p><button id="share" class="primary" data-i="screen">Share screen</button><video muted autoplay playsinline hidden id="local"></video><video muted autoplay playsinline hidden id="remote"></video></section>
+<section hidden><h2>Push to talk</h2><p>Enable the mic here to switch from open voice to hold mode. Hold the button or Space while this tab is selected.</p><button id="arm">Enable push to talk</button><p></p><button id="hold" class="primary" disabled data-i="radio">Hold to talk</button></section>
+<footer data-i="lock">Encrypted peer-to-peer connection</footer></main>
+<audio autoplay id="sound"></audio>
+<dialog><div class="row between"><h2 id="heading"></h2><button class="plain" id="close" aria-label="Close">✕</button></div><div id="body"></div><p id="err" role="alert"></p></dialog>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)],show=(id,v)=>$(id).hidden=!v,msg=t=>$('notice').textContent=t
+const paths={help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 .4-1 2M12 17h.1',plus:'M5 12h14M12 5v14',link:'M9 15l6-6M7 11l-2 2a4.25 4.25 0 1 0 6 6l2-2M11 7l2-2a4.25 4.25 0 1 1 6 6l-2 2',mic:'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4',file:'M3 19V5q0-2 2-2h5l3 4h7q1 0 1 2v10q0 2-2 2H5q-2 0-2-2M3 10h18',pen:'M3 21l1-5L17 3q1-1 2 0l2 2q1 1 0 2L8 20zM14 6l4 4',screen:'M2 5q0-2 2-2h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2zM12 17v4M8 21h8',radio:'M9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0M6 7q-4 5 0 10M18 7q4 5 0 10M3 4q-6 8 0 16M21 4q6 8 0 16',person:'M8 8a4 4 0 1 0 8 0 4 4 0 1 0-8 0M4 21q0-7 8-7t8 7',lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3'}
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>'
+all('[data-i]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.i)))
+for(let i=0;i<60;i++){let x=i<26?118+i*6:442+(i-26)*6,y=i<26?194+(x-199)**2/182:195-44*((x-442)/198)**2;$('trees').innerHTML+='<use href="#pine" transform="translate('+x+' '+(y+6)+') scale('+(.35+Math.sin(i*741)**2*1.25)+')"/>'}
+const nav=document.querySelector('nav'),panels=all('section'),dlg=document.querySelector('dialog')
+let tab=0
+;[['mic','Voice','Audio only'],['file','Files','Send large files'],['pen','Canvas','Draw together'],['screen','Screen','Share your view'],['radio','Push to talk','Hold to speak']].forEach(([k,t,d],i)=>{
+let b=document.createElement('button');b.innerHTML=icon(k)+t+'<small>'+d+'</small>';nav.append(b);b.onclick=()=>select(i)})
+function select(i){release();tab=i;panels.forEach((s,j)=>{s.hidden=i!==j;nav.children[j].classList.toggle('active',i===j);nav.children[j].setAttribute('aria-pressed',i===j)})}
+const waves=all('.wave');waves.forEach(w=>w.innerHTML=Array.from({length:80},(_,i)=>'<i style="height:'+(3+Math.sin(i*13)**2*(5+12*Math.cos(i*.19)**2))+'px"></i>').join(''))
+let pc,ctrl,data,mic,display,mode='',online=false,role='',invite='',answer='',ctx,analysers=[],speaking=false
+function modal(h,b){$('heading').textContent=h;$('body').innerHTML=b;$('err').textContent='';if(!dlg.open)dlg.showModal()}
+$('close').onclick=()=>dlg.close()
+$('help').onclick=()=>modal('How to connect','<p>1. Both people open Tether. The private site is owner-only. Your peer can open a trusted copy of index.html locally in Chrome or Edge.</p><p>2. Choose Create invite and send the invitation in a trusted private chat. Your peer selects Join room, pastes it and sends back the answer.</p><p>3. Paste their answer and connect. Both people can now enable their microphones separately.</p><details><summary>Privacy & network</summary><p>There is no room directory to match four-digit codes. The texts carry WebRTC connection details, including possible IP addresses. Never post them publicly. Google STUN helps discover addresses and sees your IP. No TURN relay is configured. Some firewalls or routers may prevent a direct connection. Reload both sides to retry. Files and media stay between peers.</p></details>')
+const send=o=>{if(ctrl?.readyState==='open')ctrl.send(JSON.stringify(o))}
+function need(){if(online)return true;msg('Connect a peer first. Create an invite or join a room above.');return false}
+function failed(){release();stopMic();stopScreen();online=false;reset('Connection ended. Incomplete transfers were cancelled.');$('state').textContent='Disconnected';$('state').className='status';$('them').textContent='Offline';msg('Connection ended. Select Reset room to try again.');$('leave').textContent='Reset room';show('leave',true);show('create',false);show('join',false);pc?.close()}
+$('leave').onclick=()=>location.reload()
+function bind(c){
+c.binaryType='arraybuffer'
+if(c.label==='control'){ctrl=c;c.onmessage=e=>handle(JSON.parse(e.data))}
+else{data=c;c.bufferedAmountLowThreshold=MB;c.onbufferedamountlow=()=>job?.wake?.();c.onmessage=e=>receive(e.data)}
+c.onclose=()=>{if(online)failed()}
+c.onopen=()=>{if(ctrl?.readyState!=='open'||data?.readyState!=='open')return
+online=true;dlg.close();msg('');$('state').className='status live';$('state').textContent='Connected';$('title').textContent='Room connected';$('them').textContent='Mic off';show('create',false);show('join',false);show('leave',true);$('leave').textContent='Disconnect';$('sound').play().catch(()=>{});board.clearRect(0,0,1400,700)}
+}
+async function setup(offer){
+pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]})
+pc.onconnectionstatechange=()=>{if(pc.connectionState==='failed')failed();else if(pc.connectionState==='disconnected')msg('Network interrupted. Reconnecting…');else if(pc.connectionState==='connected')msg('')}
+pc.ontrack=e=>{let a=e.track.kind==='audio',s=new MediaStream([e.track]);$(a?'sound':'remote').srcObject=s;if(a){meter(s,1);$('sound').play().catch(()=>{})}}
+if(offer){pc.ondatachannel=e=>bind(e.channel);await pc.setRemoteDescription(offer);pc.getTransceivers().forEach(t=>t.direction='sendrecv')}
+else{pc.addTransceiver('audio');pc.addTransceiver('video');bind(pc.createDataChannel('control'));bind(pc.createDataChannel('files'))}
+await pc.setLocalDescription(offer?await pc.createAnswer():await pc.createOffer())
+await new Promise(resolve=>{pc.onicegatheringstatechange=()=>{if(pc.iceGatheringState==='complete')resolve()};pc.onicegatheringstatechange();setTimeout(resolve,6000)})
+if(!pc.localDescription.sdp.includes('a=candidate:'))msg('No WebRTC network addresses found. Try a different browser or network, then reset the room.')
+const raw=JSON.stringify({type:pc.localDescription.type,sdp:pc.localDescription.sdp})
+if(!window.CompressionStream)return 'T1.'+btoa(raw)
+const packed=await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()
+return 'TZ.'+btoa(String.fromCharCode(...new Uint8Array(packed)))
+}
+async function decode(s,type){
+let [tag,body]=s.trim().split('.')
+if(!body||body.length>100000)throw Error()
+let raw=atob(body)
+if(tag==='TZ'){
+let reader=new Blob([Uint8Array.from(raw,c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip')).getReader()
+raw=''
+for(;;){let {done,value}=await reader.read();if(done)break
+if(raw.length+value.length>150000){reader.cancel();throw Error()}
+raw+=new TextDecoder().decode(value)}
+}
+let d=JSON.parse(raw);if(d.type!==type||!d.sdp.includes('m=application'))throw Error();return d}
+function copyBox(value){$('out').value=value;$('copy').onclick=async()=>{$('out').select();try{await navigator.clipboard.writeText(value);$('copy').textContent='Copied'}catch{$('copy').textContent='Press Ctrl+C'}}}
+const output='<textarea id="out" readonly aria-label="Connection text"></textarea><button id="copy">Copy text</button>'
+function waiting(){show(role==='guest'?'create':'join',false);show('leave',true);$('leave').textContent='Reset room';$('state').textContent='Waiting for connection';modal('Preparing connection','<p>Gathering network addresses…</p>')}
+$('create').onclick=async()=>{
+if(role==='guest')return $('join').click()
+if(!invite){if(role)return;role='host';waiting();try{invite=await setup()}catch{return failed()}}
+modal('Create invite','<p>Send this invitation privately. It can include your IP address.</p>'+output+'<p>Paste the answer from your peer below.</p><textarea id="reply" placeholder="Paste answer"></textarea><button class="primary" id="connect">Connect</button>');copyBox(invite)
+$('connect').onclick=async()=>{try{await pc.setRemoteDescription(await decode($('reply').value,'answer'));dlg.close();if(pc.localDescription.sdp.includes('a=candidate:'))msg('Connecting… If this stalls, reset both rooms and check your network.')}catch{$('err').textContent='Paste the complete answer for this invite.'}}}
+$('join').onclick=()=>{
+if(role==='host')return $('create').click()
+if(answer)return displayAnswer()
+if(role)return
+modal('Join room','<p>Only accept an invite from someone you trust. Your answer may include your IP address.</p><textarea id="in" placeholder="Paste invite"></textarea><button class="primary" id="make">Create answer</button>')
+$('make').onclick=async()=>{try{let o=await decode($('in').value,'offer');role='guest';waiting();answer=await setup(o);displayAnswer()}catch{$('err').textContent=role?'Invalid session. Close and reset the room.':'Paste the full invitation text.'}}}
+function displayAnswer(){modal('Send your answer','<p>Send this text back privately. Keep this page open while your peer connects.</p>'+output);copyBox(answer)}
+function meter(stream,n){try{ctx??=new AudioContext();let a=ctx.createAnalyser();a.fftSize=256;ctx.createMediaStreamSource(stream).connect(a);analysers[n]=a}catch{}}
+document.addEventListener('click',()=>{ctx?.resume();if($('sound').srcObject)$('sound').play().catch(()=>{})})
+setInterval(()=>analysers.forEach((a,n)=>{let buf=new Uint8Array(128);a.getByteFrequencyData(buf);Array.from(waves[n].children).forEach((el,i)=>{el.style.height=3+buf[i]/8+'px';el.style.background=buf[i]>5?(n?'#8671d3':'#ec5828'):''})}),90)
+const sender=kind=>pc.getTransceivers().find(t=>t.receiver.track.kind===kind).sender
+function voice(on){if(!mic)return;mic.enabled=on;speaking=on;send({audio:on?'Speaking':'Muted'});$('me').textContent=on?'Mic on':'Muted';$('callState').textContent=mode==='hold'?'Push to talk':$('me').textContent;$('mic').textContent=mode==='hold'?'Switch to open mic':on?'Mute mic':'Unmute mic';$('hold').className=on&&mode==='hold'?'hot':'primary'}
+function stopMic(){if(mic){voice(false);mic.stop();mic=null}mode='';$('mic').textContent='Start voice call';$('callState').textContent='Mic off';$('arm').textContent='Enable push to talk';$('hold').disabled=true;show('end',false);send({audio:'Mic off'})}
+async function enable(m){if(!need())return
+$('mic').disabled=$('arm').disabled=true
+try{if(!mic){let s=await navigator.mediaDevices.getUserMedia({audio:true});mic=s.getAudioTracks()[0];mic.enabled=false;mic.onended=stopMic;await sender('audio').replaceTrack(mic);meter(s,0)}
+mode=m;voice(m==='open');show('end',true);$('hold').disabled=m!=='hold';$('arm').textContent=m==='hold'?'Disable push to talk':'Enable push to talk';msg('')}
+catch{stopMic();msg('Microphone unavailable. Check your device and site permissions.')}finally{$('mic').disabled=$('arm').disabled=false}}
+$('mic').onclick=()=>mode==='open'?voice(!speaking):enable('open')
+$('end').onclick=stopMic;$('arm').onclick=()=>mode==='hold'?stopMic():enable('hold')
+function release(){if(mode==='hold'&&speaking)voice(false)}
+$('hold').onpointerdown=e=>{if(mode==='hold'){$('hold').setPointerCapture(e.pointerId);voice(true)}}
+for(let e of ['pointerup','pointercancel','lostpointercapture'])$('hold').addEventListener(e,release)
+window.onblur=release;document.onvisibilitychange=release
+window.onkeydown=e=>{if(tab===4&&mode==='hold'&&e.code==='Space'&&!dlg.open){e.preventDefault();if(!e.repeat)voice(true)}}
+window.onkeyup=e=>{if(e.code==='Space')release()}
+function stopScreen(){if(display){display.stop();display=null;sender('video').replaceTrack(null).catch(()=>{});$('local').srcObject=null;show('local',false);$('share').textContent='Share screen';send({screen:false})}}
+$('share').onclick=async()=>{if(!need())return;if(display)return stopScreen()
+$('share').disabled=true
+try{let s=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});display=s.getVideoTracks()[0];display.onended=stopScreen;await sender('video').replaceTrack(display);$('local').srcObject=s;show('local',true);$('share').textContent='Stop sharing';send({screen:true});msg('')}catch{stopScreen();msg('Screen sharing cancelled or unavailable. Try a desktop browser.')}finally{$('share').disabled=false}}
+let canvas=all('canvas')[0],board=canvas.getContext('2d'),last
+function line([x,y,u,v,c,w]){board.strokeStyle=c;board.lineWidth=w;board.lineCap='round';board.beginPath();board.moveTo(x,y);board.lineTo(u,v);board.stroke()}
+function draw(e){let r=canvas.getBoundingClientRect(),p=[Math.round((e.clientX-r.left)*1400/r.width),Math.round((e.clientY-r.top)*700/r.height)],l=[...(last||p),...p,$('ink').value,+$('size').value];line(l);send({l});last=p}
+canvas.onpointerdown=e=>{if(!need())return;canvas.setPointerCapture(e.pointerId);last=null;draw(e)}
+canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)&&last)draw(e)}
+canvas.onlostpointercapture=()=>last=null
+$('clear').onclick=()=>{board.clearRect(0,0,1400,700);send({clear:true})}
+const MB=1048576,fmt=n=>n<1024?n+' B':n<MB?(n/1024).toFixed(1)+' KB':n<1024*MB?(n/MB).toFixed(2)+' MB':(n/1024/MB).toFixed(3)+' GB'
+let job
+function reset(text){let j=job;job=null;j?.wake?.();if(j?.writer)j.writer.abort().catch(()=>{});$('transfer').textContent=text;show('pick',true);show('cancel',false);show('accept',false);show('bar',false)}
+function cancel(text){if(job)send({cancel:job.id});reset(text)}
+$('cancel').onclick=()=>cancel('Transfer cancelled.')
+function begin(j){job=j;show('pick',false);show('cancel',true);show('accept',!j.file);$('transfer').textContent=j.name+' · '+fmt(j.total)+(j.file?' · Waiting for acceptance':' · Incoming file');if($('download').href)URL.revokeObjectURL($('download').href);show('download',false)}
+function progress(j){show('bar',true);$('bar').value=j.done/(j.total||1);$('transfer').textContent=j.name+' · '+fmt(j.done)+' of '+fmt(j.total)+' · '+fmt(j.done*1000/Math.max(1,performance.now()-j.start))+'/s'}
+$('pick').onclick=()=>{if(need())$('file').click()}
+$('file').onchange=()=>{let file=$('file').files[0];$('file').value='';if(!file||job||!online)return
+let o={name:file.name,total:file.size,id:crypto.randomUUID()};begin({...o,file,done:0});send({offer:o})}
+$('accept').onclick=async()=>{let j=job;show('accept',false)
+try{if(window.showSaveFilePicker){let h=await showSaveFilePicker({suggestedName:j.name.replace(/[\\/:*?"<>|]/g,'_')});if(job!==j)return;j.writer=await h.createWritable();if(job!==j)return j.writer.abort()}
+else if(j.total>128*MB)return cancel('Use desktop Chrome or Edge to receive over 128 MiB.')
+j.parts=[];j.ready=true;j.start=performance.now();progress(j);send({accept:j.id})}catch{if(job===j)cancel('Save cancelled or unavailable. Try desktop Chrome or Edge.')}}
+async function pump(j){
+try{let pos=0;j.start=performance.now();progress(j)
+data.send(j.id)
+while(pos<j.total){
+if(job!==j)return
+if(data.bufferedAmount>2*MB||pos-j.done>=8*MB){await new Promise(r=>{j.wake=r});continue}
+let b=await j.file.slice(pos,pos+MB).arrayBuffer()
+if(job!==j)return
+if(!b.byteLength)throw Error()
+for(let i=0;i<b.byteLength;i+=32768)data.send(new Uint8Array(b,i,Math.min(32768,b.byteLength-i)))
+pos+=b.byteLength
+}
+data.send('end:'+j.id)
+}catch{if(job===j)cancel('Failed to send. Check the original file and connection.')}}
+let active
+function receive(b){
+let j=job
+if(typeof b==='string'&&!b.startsWith('end:')){active=b;return}
+if(!j?.ready||active!==j.id)return
+if(typeof b==='string'){
+j.ready=false
+j.queue=j.queue.then(async()=>{
+if(job!==j)return
+if(b!=='end:'+j.id||j.done!==j.total)throw Error()
+if(j.writer){await j.writer.close();j.writer=null}
+else{let a=$('download');a.href=URL.createObjectURL(new Blob(j.parts));a.download=j.name;show('download',true)}
+if(job===j){send({saved:j.id});reset('Received '+j.name+' · '+fmt(j.total))}}).catch(()=>{if(job===j)cancel('Incomplete file or disk error.')});return}
+j.count+=b.byteLength
+if(j.count>j.total||j.count-j.done>10*MB)return cancel('Invalid transfer size.')
+j.parts.push(b)
+if(j.count%MB===0||j.count===j.total){let n=j.count,block=j.writer?new Blob(j.parts):null;if(block)j.parts=[]
+j.queue=j.queue.then(async()=>{if(job!==j)return;if(block)await j.writer.write(block);if(job!==j)return;j.done=n;progress(j);send({ack:j.id,n})}).catch(()=>{if(job===j)cancel('Write failed. Check free disk space.')})}}
+function handle(m){
+if(m.audio)$('them').textContent=m.audio==='Speaking'?'Mic on':m.audio
+if('screen'in m){show('remote',m.screen);$('screenInfo').textContent=m.screen?'Your peer is sharing.':'Choose a tab, window or screen. Video only.';msg(m.screen?'Your peer is sharing a screen. Open Screen to view.':'')}
+if(m.l)line(m.l);if(m.clear)board.clearRect(0,0,1400,700)
+if(m.offer){let o=m.offer;if(job||!Number.isSafeInteger(o.total)||o.total<0||typeof o.name!=='string')return send({cancel:o.id})
+select(1);begin({...o,file:null,writer:null,ready:false,done:0,count:0,queue:Promise.resolve()})
+if(!window.showSaveFilePicker&&o.total>128*MB)cancel('Large files require desktop Chrome or Edge on the receiving device.');return}
+let j=job;if(!j)return
+if(m.cancel===j.id)reset('Peer declined or cancelled the transfer.')
+if(m.accept===j.id&&j.file&&!j.start)pump(j)
+if(m.ack===j.id&&j.file){j.done=m.n;j.wake?.();progress(j)}
+if(m.saved===j.id&&j.file)reset('Delivered '+j.name+' · '+fmt(j.total))
+}
+select(0)
+</script></html>
